@@ -1,0 +1,14 @@
+{
+  "name": "supabase-rls-review",
+  "version": "1.0.0",
+  "description": "Review Supabase Row Level Security before you ship: migrations, policies, security definer functions, views and keys.",
+  "author": {
+    "name": "Jacob Perks",
+    "email": "jacob@thunkle.ai"
+  },
+  "homepage": "https://thunkle.ai/supabase-rls-checker",
+  "repository": "https://github.com/jacob-thunkle/supabase-rls-skill",
+  "license": "MIT",
+  "keywords": ["supabase", "rls", "row-level-security", "postgres", "security"],
+  "skills": ["./skills/supabase-rls-review"]
+}

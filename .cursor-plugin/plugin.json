@@ -1,0 +1,16 @@
+{
+  "name": "supabase-rls-review",
+  "version": "1.0.0",
+  "description": "Review Supabase Row Level Security before you ship: a skill that checks migrations, policies, functions, views and keys, and a rule that keeps new migrations safe.",
+  "author": {
+    "name": "Jacob Perks",
+    "email": "jacob@thunkle.ai"
+  },
+  "homepage": "https://thunkle.ai/supabase-rls-checker",
+  "repository": "https://github.com/jacob-thunkle/supabase-rls-skill",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["supabase", "rls", "row-level-security", "postgres", "security", "migrations"],
+  "skills": ["skills/supabase-rls-review"],
+  "rules": ["rules/supabase-migrations-rls.mdc"]
+}

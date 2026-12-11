@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/marketplace/marketplace.schema.json",
+  "name": "thunkle",
+  "owner": {
+    "name": "Jacob Perks",
+    "email": "jacob@thunkle.ai"
+  },
+  "metadata": {
+    "description": "Free Supabase security tools from Thunkle."
+  },
+  "plugins": [
+    {
+      "name": "supabase-rls-review",
+      "description": "Review Supabase Row Level Security before you ship: migrations, policies, security definer functions, views and keys.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jacob Perks",
+        "email": "jacob@thunkle.ai"
+      },
+      "homepage": "https://thunkle.ai/supabase-rls-checker",
+      "repository": "https://github.com/jacob-thunkle/supabase-rls-skill",
+      "license": "MIT",
+      "category": "security",
+      "keywords": ["supabase", "rls", "row-level-security", "postgres", "security"],
+      "source": "./"
+    }
+  ]
+}
