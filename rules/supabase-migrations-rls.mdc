@@ -25,4 +25,4 @@ When writing or editing SQL for a Supabase project:
 - Add an index on each column a policy filters by, such as `user_id` or `org_id`.
 - Never put a `service_role` or `sb_secret_` key in client code or in a variable the framework ships to the browser (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`). The anon and publishable keys are meant for the browser.
 
-To check the whole migrations folder, run `npx --yes thunkle-check@0.1.0 .` (free; it reads files and makes no network calls of its own).
+For a review of the whole migrations folder, use the `supabase-rls-review` skill in this plugin.

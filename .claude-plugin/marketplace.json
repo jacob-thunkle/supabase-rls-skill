@@ -12,7 +12,7 @@
     {
       "name": "supabase-rls-review",
       "description": "Review Supabase Row Level Security before you ship: migrations, policies, security definer functions, views and keys.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jacob Perks",
         "email": "jacob@thunkle.ai"

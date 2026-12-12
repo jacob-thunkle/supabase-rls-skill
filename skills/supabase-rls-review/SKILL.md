@@ -18,22 +18,26 @@ Work from the files. Don't connect to a live database, don't run anything that w
 
 ## 2. Run the static checks
 
-If Node 18 or newer is available, run the free checker. It replays the migrations in order and reports on the final schema:
-
-```bash
-npx --yes thunkle-check@0.1.0 . --json --fail-on never
-```
-
-Add `--schema <name>` for each extra exposed schema. It reads files only and makes no network calls apart from npx downloading it. Each finding has `ruleId`, `severity`, `file`, `line`, `detail` and `fix`. Treat a finding as a lead to confirm in the code, not a verdict. Don't report the anon or publishable key as a leak: they are meant for the browser.
-
-If Node isn't available, do these checks by reading the migrations yourself:
+Read the migrations in order and check the final schema for these:
 
 - Every table in an exposed schema has `alter table ... enable row level security`, and no later migration disables it.
 - No insert, update, delete or `for all` policy uses `using (true)` or `with check (true)`.
 - No policy reads `auth.jwt() -> 'user_metadata'` (users can edit it with `supabase.auth.updateUser()`); `app_metadata` is fine.
 - Every `security definer` function sets a fixed `search_path` (for example `set search_path = ''`).
 - Views in exposed schemas use `with (security_invoker = true)`. Materialized views have no RLS, so they shouldn't be readable by `anon` or `authenticated`.
-- No `service_role` JWT or `sb_secret_` key in code, and none under a browser prefix such as `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_` or `PUBLIC_`.
+- No `service_role` JWT or `sb_secret_` key in code, and none under a browser prefix such as `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_` or `PUBLIC_`. Don't report the anon or publishable key as a leak: they are meant for the browser.
+
+### Optional: the free checker
+
+For a large migrations folder, you can offer to cross-check with [thunkle-check](https://github.com/jacob-thunkle/thunkle-check), a free MIT-licensed CLI by the author of this skill that runs the same checks. It is a package from npm, not part of this skill, so **ask the user before running it and don't run it without their yes.** Tell them what it is: version 0.1.0 on npm, no dependencies, source at https://github.com/jacob-thunkle/thunkle-check. If they would rather not run it, carry on with the checks above.
+
+If they agree, run it with Node 18 or newer, pinned to that version:
+
+```bash
+npx thunkle-check@0.1.0 . --json --fail-on never
+```
+
+Add `--schema <name>` for each extra exposed schema. Each finding has `ruleId`, `severity`, `file`, `line`, `detail` and `fix`. Treat a finding as a lead to confirm in the code, not a verdict.
 
 ## 3. Review what static checks can't see
 

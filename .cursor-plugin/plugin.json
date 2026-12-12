@@ -1,6 +1,6 @@
 {
   "name": "supabase-rls-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Review Supabase Row Level Security before you ship: a skill that checks migrations, policies, functions, views and keys, and a rule that keeps new migrations safe.",
   "author": {
     "name": "Jacob Perks",

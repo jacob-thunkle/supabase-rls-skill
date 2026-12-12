@@ -6,7 +6,7 @@ Free and MIT licensed. Nothing here connects to your database.
 
 ## What's in it
 
-- **`supabase-rls-review` skill** ([SKILL.md](skills/supabase-rls-review/SKILL.md)). Ask your agent to "review my Supabase RLS" or "check this migration". It runs the free [thunkle-check](https://github.com/jacob-thunkle/thunkle-check) static checks when Node is available, then reads each policy for the mistakes static checks can't see: ownership on the wrong column, update policies without `with check`, team access that leaks across orgs, columns users shouldn't change, storage buckets and edge functions using the service role. It reports each finding with the line, who can exploit it and the fix as a new migration.
+- **`supabase-rls-review` skill** ([SKILL.md](skills/supabase-rls-review/SKILL.md)). Ask your agent to "review my Supabase RLS" or "check this migration". It checks the migrations for missing RLS, open policies, unsafe functions and views and leaked keys, offers to cross-check with the free [thunkle-check](https://github.com/jacob-thunkle/thunkle-check) CLI (only if you say yes), then reads each policy for the mistakes static checks can't see: ownership on the wrong column, update policies without `with check`, team access that leaks across orgs, columns users shouldn't change, storage buckets and edge functions using the service role. It reports each finding with the line, who can exploit it and the fix as a new migration.
 - **Cursor rule** ([supabase-migrations-rls.mdc](rules/supabase-migrations-rls.mdc)). Applies when you edit files in `supabase/migrations/`, so new tables get RLS and policies are written safely in the first place.
 
 ## Install
